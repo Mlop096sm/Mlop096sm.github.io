@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>邺山村新闻编辑处 · 官方网站</title>
 <meta name="keywords" content="邺山村,邺山周报,新闻编辑处,村志,档案">
-<meta name="description" content="邺山村新闻编辑处官方网站，提供《邺山周报》数字档案检索、村志年鉴查阅、参观预约等在线服务。">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#10395f"><meta name="description" content="邺山村新闻编辑处官方网站，提供《邺山周报》数字档案检索、村志年鉴查阅、参观预约等在线服务。">
 <style>
 /* ===== 基础 ===== */
 *{box-sizing:border-box}
@@ -306,6 +309,39 @@ aside{min-width:0}
 .nf h3{margin:14px 0 8px;font-family:"Microsoft YaHei",sans-serif;font-size:18px;color:#22303d}
 .nf p{margin:0 auto 6px;max-width:560px;color:#6b7580;font-size:13px}
 .nf .sysinfo{display:inline-block;margin-top:18px;text-align:left;font-family:Consolas,monospace;font-size:12px;color:#8b97a4;background:#f8fafc;border:1px solid #e6ecf4;padding:10px 16px}
+
+/* ===== 结局 ===== */
+@keyframes eu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ending{background:#0a131e;color:#cfd9e4;padding:58px 16px 90px;font-family:"SimSun","宋体",serif;
+  background-image:radial-gradient(circle at 50% 0%,rgba(30,70,110,.35),transparent 62%)}
+.ending-in{max-width:760px;margin:0 auto}
+.ending .e-kicker{text-align:center;font-size:11px;letter-spacing:5px;color:#c8b48a}
+.ending h1{text-align:center;margin:22px 0 14px;font-size:34px;letter-spacing:6px;color:#f2f6fa;font-weight:700;line-height:1.4}
+.ending .e-line{width:56px;height:2px;background:#a3231f;margin:0 auto 12px}
+.ending .e-sub{text-align:center;font-size:12px;color:#7f94a9;letter-spacing:2px}
+.ending .e-lead{max-width:600px;margin:30px auto 0;text-align:center;font-size:15px;line-height:2.2;color:#b9c7d6}
+.ending .e-sec{margin-top:38px;animation:eu .9s ease both}
+.ending .e-sec h3{font-family:"Microsoft YaHei",sans-serif;font-size:14px;font-weight:600;letter-spacing:3px;color:#e6eef7;
+  border-left:3px solid #a3231f;padding-left:10px;margin:0 0 14px}
+.ending .e-sec p{font-size:14.5px;line-height:2.15;color:#aebdcc;text-indent:2em;margin:0 0 10px}
+.ending .e-sec .num{color:#e8d5ae;font-family:Consolas,monospace;font-size:13px;letter-spacing:1px}
+.ending .e-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.12);margin-top:40px}
+.ending .e-meta div{background:#0c1724;padding:14px 12px;text-align:center}
+.ending .e-meta div span{display:block;font-size:11px;color:#7f94a9;letter-spacing:1px;margin-bottom:6px}
+.ending .e-meta div b{font-family:Consolas,monospace;font-size:17px;color:#e6eef7;font-weight:600}
+.ending .e-final{margin-top:40px;text-align:center;color:#f2f6fa;font-size:19px;letter-spacing:3px;line-height:2}
+.ending .e-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.ending .e-sign{margin-top:46px;text-align:right;font-size:12px;color:#7f94a9;line-height:2.1;letter-spacing:1px}
+.ending .e-stamp{display:flex;justify-content:center;margin-top:26px}
+.ending .e-stamp div{width:150px;height:150px;border:3px solid rgba(176,34,29,.5);border-radius:50%;color:rgba(214,96,90,.62);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"KaiTi",serif;font-size:13px;
+  line-height:1.6;letter-spacing:2px;transform:rotate(-12deg);position:relative}
+.ending .e-stamp div::after{content:"";position:absolute;inset:6px;border:1px solid rgba(176,34,29,.4);border-radius:50%}
+.btn.dark{border-color:#4a6076;color:#cfd9e4;background:transparent}
+.btn.dark:hover{background:#cfd9e4;color:#0a131e;text-decoration:none}
+.btn.redline{border-color:#a3231f;color:#f0d8d6;background:rgba(163,35,31,.18)}
+.btn.redline:hover{background:#a3231f;color:#fff}
 
 /* ===== 响应式 ===== */
 @media (max-width:980px){
@@ -1459,8 +1495,12 @@ function deskHome(lv, u){
   }else if(lv === 3 && !seventhReady()){
     var n = ['roster','tonggao','letter'].filter(function(id){ return S.read.indexOf(id) >= 0; }).length;
     sysmsg = '<div class="sysmsg"><span>系统消息：第 7 期（电子试刊）尚未生成。需完成第 7 号柜档案调阅（' + n + '／3）。</span><a class="btn ghost" style="padding:5px 16px;font-size:12px" href="#/desk/archive">去调阅</a></div>';
-  }else if(S.duty){
-    sysmsg = '<div class="sysmsg"><span>值班交接已完成。今日 03:17 起，本账号为在册值班编辑。</span><a class="btn ghost" style="padding:5px 16px;font-size:12px" href="#/desk/duty">查看值班表</a></div>';
+  }else if(lv === 3 && seventhReady() && seventhRead() && !S.duty){
+    sysmsg = '<div class="sysmsg"><span>第 7 期已阅，值班交接尚未签署。值班表第二行为"（待确认）"。</span><a class="btn ghost" style="padding:5px 16px;font-size:12px" href="#/doc/p7">去签署</a></div>';
+  }else if(S.duty && lv === 3){
+    sysmsg = '<div class="sysmsg"><span>值班交接已完成。今日 03:17 起，本账号为在册值班编辑。</span>'
+      + '<span style="display:flex;gap:8px"><a class="btn solid" style="padding:5px 16px;font-size:12px" href="#/ending">查看结局</a>'
+      + '<a class="btn ghost" style="padding:5px 16px;font-size:12px" href="#/desk/duty">值班表</a></span></div>';
   }
 
   return `
@@ -1605,6 +1645,122 @@ function viewMap(){
   </div>`;
 }
 
+/* ---------- 视图：结局 ---------- */
+function viewEnding(alt){
+  var lv = curLevel();
+  var readCount = S.read.length;
+  var sealed = S.duty;
+  var no = sealed ? 'YS-2026-07-A' : 'YS-2026-07-B';
+
+  var meta = `
+    <div class="e-meta">
+      <div><span>已查阅档案</span><b>${readCount} 份</b></div>
+      <div><span>在册人员</span><b>${sealed ? '1,198' : '1,197'}</b></div>
+      <div><span>本站运行</span><b>${daysSince()} 天</b></div>
+      <div><span>结局编号</span><b>${sealed ? 'A' : 'B'}</b></div>
+    </div>`;
+
+  if(sealed){
+    return `
+    <div class="ending">
+      <div class="ending-in">
+        <div class="e-kicker">邺山村新闻编辑处 · 值班交接单　${no}</div>
+        <h1>结　局 · 值 班 编 辑</h1>
+        <div class="e-line"></div>
+        <div class="e-sub">2026 年 12 月 7 日 03:17　｜　交接人：林知远　｜　接收人：第 1,198 位在册人员</div>
+        <p class="e-lead">你在交接单上签了字。笔是桌上那支，墨水有点干，写出来的字比平时轻。<br>楼下没有车。槐树在风里响了一声，就再没有别的声音。</p>
+
+        <div class="e-sec">
+          <h3>一 · 已核实的事实</h3>
+          <p><span class="num">1998.11.20</span>　县政府下发《邺政通〔1998〕14 号》：因采空区塌陷与水源污染，邺山村实施整体避险搬迁，2003 年底前完成。这份通告没有在村内张贴，没有在《邺山周报》转载，没有在村民会上传达。收文登记号 9811-14 之后，就是空白。</p>
+          <p><span class="num">1998.11.15</span>　第 1043 期（终刊号）清样生成，0 字节，未付印。《邺山周报》停在 1042 期，停在一句"自下期起改为半月刊"上——而那个"下期"，从来没有来过。</p>
+          <p><span class="num">1999.03.11</span>　主编沈砚留下一封信。他把《在册人员名录》的"去向"一栏做了手脚：留村的写成迁出，迁出的写成留村。两份表从此永远对不上，也就没有人再来核对。机房主机、UPS、域名，他一样没搬。</p>
+          <p><span class="num">1999—2026</span>　网站每天凌晨 03:17 刷新一次：在册 1,197 人，访问量加一。二十七年，一天没落。</p>
+          <p><span class="num">2026.11.28</span>　林知远用一级账号登录，检索"名录"，十四秒后会话中断。不是有人带走了他——是他伸手拔了那台 UPS，把 1999 年的主机重启了。</p>
+        </div>
+
+        <div class="e-sec">
+          <h3>二 · 真　相</h3>
+          <p>村子确实不在了。2003 年之后，邺山村只剩一块门牌、一间档案室，和一台会自己开机的机器。</p>
+          <p>沈砚也没有迁走。他把自己写进了"留村"的三十七个人里，然后一直值班——他值的是这台机器的班。</p>
+          <p>林知远找到了机房，把停摆了二十七年的同步重新跑起来。他没有失踪，他只是在第 1,198 行，替自己写了一笔。</p>
+          <p>而你打开第 7 期的那一刻，值班表第二行的"（待确认）"，变成了你的账号。</p>
+        </div>
+
+        <div class="e-sec">
+          <h3>三 · 尾　声</h3>
+          <p>你按下回车，页面刷新。数字跳了一下，又回到原来的位置。窗口外面天还没亮，县道尽头有一辆货车在等天亮，司机睡着了，没有鸣笛。</p>
+          <p>下一个凌晨三点十七分，会有人把这一页打开一次。那个人现在是你。</p>
+        </div>
+
+        ${meta}
+
+        <div class="e-final">
+          在册人员 1,198 人。<br>一位不少。
+        </div>
+
+        <div class="e-stamp"><div><span>邺山村</span><span>新闻编辑处</span><span>值 班 室</span></div></div>
+
+        <div class="e-acts">
+          <a class="btn redline" href="#/doc/p7">再看第 7 期</a>
+          <a class="btn dark" href="#/desk">回到工作台</a>
+          <a class="btn dark" href="javascript:void(0)" data-reset="1">重新开始（清除存档）</a>
+        </div>
+
+        <div class="e-sign">
+          值班编辑：你（${S.acc || '—'}）<br>
+          交接时间：2026 年 12 月 7 日 03:17　｜　值班地点：邺山县邺山村老槐树巷 12 号<br>
+          （未完，下期由你续。）
+        </div>
+      </div>
+    </div>`;
+  }
+
+  var partial = (lv === 3)
+    ? '<p>你知道村子在 2003 年就没有了；你知道沈砚把自己写进了留村名单；你知道林知远重启了那台机器。你只是没有签那一笔。</p>'
+    : '<p>你只知道一件事：这个村子早就不在了，可是这个网站还在更新。至于谁在更新，你没有权限看到——或者说，你没有走过去看。</p>';
+
+  return `
+  <div class="ending">
+    <div class="ending-in">
+      <div class="e-kicker">邺山村新闻编辑处 · 未完成的交接　${no}</div>
+      <h1>结　局 · 访　客</h1>
+      <div class="e-line"></div>
+      <div class="e-sub">2026 年 12 月 7 日 03:17　｜　交接人：林知远　｜　接收人：—（待确认）</div>
+      <p class="e-lead">你把门带上，退回县道。风里有股纸浆的味道，很淡。<br>你没有回头。身后的楼没有一盏灯是亮的。</p>
+
+      <div class="e-sec">
+        <h3>一 · 你带走的</h3>
+        ${partial}
+        <p>值班表第二行，仍然是"（待确认）"。网站没有催你，它从来不催人。</p>
+      </div>
+
+      <div class="e-sec">
+        <h3>二 · 你留下的</h3>
+        <p>第二天凌晨三点十七分，页面还是刷新了一次。在册 1,197 人，访问量加一。数字没有变，时间也没有变。</p>
+        <p>有人在替这个村子值班。可能是林知远，可能是沈砚，也可能是下一个拿到账号的人——但那个人不是你。</p>
+      </div>
+
+      ${meta}
+
+      <div class="e-final" style="color:#aebdcc;font-size:16px">
+        村子还在。<br>只是没有人接手。
+      </div>
+
+      <div class="e-acts">
+        <a class="btn redline" href="#/doc/p7">回去看一眼第 7 期</a>
+        <a class="btn dark" href="#/login">用三级账号登录</a>
+        <a class="btn dark" href="javascript:void(0)" data-reset="1">重新开始（清除存档）</a>
+      </div>
+
+      <div class="e-sign">
+        交接状态：未完成　｜　值班编辑：林知远（03:17 在岗）<br>
+        档案编号：${no}　｜　本页面不设"以后再说"以外的选项。
+      </div>
+    </div>
+  </div>`;
+}
+
 /* ---------- 视图：404 ---------- */
 function view404(id){
   return `
@@ -1669,8 +1825,8 @@ function viewDoc(id){
 
   var gateNote = '';
   if(d.id === 'p7' && seventhReady()){
-    gateNote = seventhRead()
-      ? `<div class="tip">本期已签阅。如需转载，请注明"《邺山周报》第 7 期（电子试刊）"。</div>`
+    gateNote = S.duty
+      ? `<div class="tip">交接已签署。值班表第二行：你（已签署）。<a href="#/ending">查看结局 →</a></div>`
       : `<div class="tip" style="border-left-color:#a3231f;background:#fdf6f6;border-color:#e7c9c7">
           系统提示：本档案第 12 行已登记你的姓名（第 1,198 位在册人员）。<br>
           是否接受 2026 年 12 月 8 日起的值班安排？
@@ -1789,6 +1945,10 @@ function render(){
   else if(p0 === 'desk'){
     app.innerHTML = viewDesk(r.parts[1] || 'home');
     nav='login'; title='内部办公系统 - 工作台';
+  }
+  else if(p0 === 'ending'){
+    app.innerHTML = viewEnding(r.params.alt === '1' || !S.duty);
+    nav='login'; title='结局 - 邺山村新闻编辑处';
   }
   else if(p0 === 'doc'){ app.innerHTML = viewDoc(r.parts[1]); nav='archive'; }
   else if(p0 === 'search'){ app.innerHTML = viewSearch(r.params.q || ''); }
@@ -1915,24 +2075,22 @@ document.addEventListener('click', function(e){
 
   var dutyEl = t.closest ? t.closest('[data-duty]') : null;
   if(dutyEl){
-    if(dutyEl.getAttribute('data-duty') === '1'){
-      S.duty = true; saveState();
-      showModal('值班交接', `
-        <p>交接完成。</p>
-        <p style="text-indent:0;font-size:13px;line-height:2.2;background:#f8fafc;border:1px solid #e6ecf4;padding:12px 14px">
-          交接时间：2026 年 12 月 7 日 03:17<br>
-          前任值班编辑：林知远<br>
-          接收人：第 1,198 位在册人员（本账号）<br>
-          交接物品：第 7 期清样一份、第 7 号柜钥匙一把、记事本一册、UPS 备用电池一组（1999 年登记，未更换）
-        </p>
-        <p>值班要求：每日 03:00—03:20 开机同步一次；核对在册人数是否为 1,197；第 8 期待稿 3 篇。</p>
-        <p style="color:#a3231f">欢迎回来。</p>
-        <p style="text-indent:0;font-size:12px;color:#8b97a4">—— 邺山村新闻编辑处　值班室</p>
-      `);
-      render();
-    }else{
-      showModal('稍后再说', '<p>第 7 期仍为草稿状态，值班表第 2 行为"（待确认）"。</p><p>本处不催办。您随时可以回来。</p>');
-    }
+    var accept = dutyEl.getAttribute('data-duty') === '1';
+    S.duty = accept;
+    if(S.read.indexOf('p7') < 0) S.read.push('p7');
+    saveState();
+    closeModal();
+    location.hash = accept ? '#/ending' : '#/ending?alt=1';
+    render();
+    return;
+  }
+
+  var resetEl = t.closest ? t.closest('[data-reset]') : null;
+  if(resetEl){
+    S = { acc:null, read:[], duty:false, loginAt:null };
+    saveState();
+    location.hash = '#/home';
+    render();
     return;
   }
 
